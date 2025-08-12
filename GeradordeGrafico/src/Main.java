@@ -7,12 +7,32 @@ public class Main {
         Scanner sc = new Scanner(System.in);
         Random numeroAleatorio = new Random();
 
-        System.out.print("Quantos números você quer gerar? ");
-        int quantidade = sc.nextInt();
-        System.out.print("Digite o valor mínimo: ");
-        int minimo = sc.nextInt();
-        System.out.print("Digite o valor máximo: ");
-        int maximo = sc.nextInt();
+        int quantidade = 0;
+        int minimo = 0;
+        int maximo = 0;
+
+        while (true) {
+            System.out.print("Quantos números você quer gerar? ");
+            quantidade = sc.nextInt();
+            if (quantidade <= 0) {
+                System.out.println("A quantidade deve ser maior que zero. Tente novamente.");
+            } else {
+                break;
+            }
+        }
+
+        while (true) {
+            System.out.print("Digite o valor mínimo: ");
+            minimo = sc.nextInt();
+            System.out.print("Digite o valor máximo: ");
+            maximo = sc.nextInt();
+
+            if (maximo < minimo) {
+                System.out.println("O valor máximo deve ser maior ou igual ao mínimo. Tente novamente.");
+            } else {
+                break;
+            }
+        }
 
         String caminho = "grafico.html";
         String html = "<html>\n<head>\n"
@@ -26,13 +46,12 @@ public class Main {
 
         for (int i = 1; i <= quantidade; i++) {
             int numero = numeroAleatorio.nextInt(maximo - minimo + 1) + minimo;
-            html += "      [" + i + ", " + numero + "]";
+            html += "[" + i + ", " + numero + "]";
             if (i < quantidade) {
                 html += ",";
             }
             html += "\n";
         }
-
         html += "    ]);\n\n"
                 + "    var options = {\n"
                 + "      title: 'Gráfico de Números Aleatórios',\n"
@@ -52,7 +71,7 @@ public class Main {
             FileWriter writer = new FileWriter(caminho);
             writer.write(html);
             writer.close();
-            System.out.println("Arquivo criado com sucesso!");
+            System.out.println("Arquivo criado com sucesso! Verifique o arquivo " + caminho);
         } catch (Exception e) {
             System.out.println("Erro ao criar o arquivo! " + e.getMessage());
         }
